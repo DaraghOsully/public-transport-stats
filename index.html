@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ireland Public Transport Statistics</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      margin: 20px;
+      line-height: 1.6;
+      background-color: #fdfdfd;
+      color: #333;
+    }
+    h1 {
+      color: #006400;
+    }
+    .stats {
+      margin-top: 20px;
+    }
+    .stats div {
+      margin-bottom: 8px;
+    }
+    .chart-container {
+      width: 100%;
+      max-width: 600px;
+      margin-top: 30px;
+    }
+    footer {
+      margin-top: 30px;
+      font-size: 0.9em;
+    }
+    footer a {
+      color: #0066cc;
+    }
+  </style>
+</head>
+<body>
+  <h1>Ireland Public Transport Statistics</h1>
+  <p>In 2024, passenger numbers across Ireland’s Public Service Obligation (PSO) services reached an all‑time high of more than <strong>343 million</strong> journeys—an increase of <strong>32 million</strong> compared with 2023【427333074018749†L72-L89】. This surge highlights that public transport usage not only recovered from the pandemic but now exceeds pre‑2019 levels.</p>
+
+  <div class="stats">
+    <h2>2024 Passenger Journeys by Operator</h2>
+    <div>Dublin Bus: <strong>159 million</strong> journeys (≈9 % increase from 2023)【427333074018749†L84-L87】</div>
+    <div>Bus Éireann: <strong>46 million</strong> journeys, up from 43 million in 2023【427333074018749†L88-L89】</div>
+    <div>Go‑Ahead Ireland: <strong>22 million</strong> journeys, a 20 % increase【427333074018749†L88-L90】</div>
+    <div>Luas (light rail): <strong>54 million</strong> journeys (highest to date)【427333074018749†L92-L94】</div>
+    <div>Irish Rail: <strong>51 million</strong> passengers, roughly 5 million more than in 2023【427333074018749†L92-L94】</div>
+    <div>TFI Local Link: <strong>4.7 million</strong> journeys, a 47 % increase【427333074018749†L97-L99】</div>
+  </div>
+
+  <div class="stats">
+    <h2>Early 2025 Update</h2>
+    <p>Between 1 January and 4 May 2025, almost <strong>17 million</strong> rail journeys were taken (excluding Luas users), up 8 % on the same period in 2024 (16.8 million vs 15.6 million)【208894551898336†L101-L104】.</p>
+  </div>
+
+  <div class="chart-container">
+    <canvas id="journeyChart"></canvas>
+  </div>
+
+  <footer>
+    Sources: <a href="https://www.nationaltransport.ie/news/record-breaking-passenger-numbers-on-pso-services-for-second-year/" target="_blank">NTA Annual Report 2024</a>【427333074018749†L72-L99】,
+    <a href="https://www.cso.ie/en/csolatestnews/pressreleases/2025pressreleases/pressstatement-snapshotoftransportstatisticsinireland2025/" target="_blank">CSO Transport Statistics 2025</a>【208894551898336†L101-L104】.
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <script>
+    const ctx = document.getElementById('journeyChart').getContext('2d');
+    const journeyChart = new Chart(ctx, {
+      type: 'bar',
+      data: {
+        labels: ['Dublin Bus', 'Bus Éireann', 'Go-Ahead Ireland', 'Irish Rail', 'Luas', 'TFI Local Link'],
+        datasets: [{
+          label: 'Passenger journeys in 2024 (millions)',
+          data: [159, 46, 22, 51, 54, 4.7],
+          backgroundColor: 'rgba(0, 100, 0, 0.7)'
+        }]
+      },
+      options: {
+        responsive: true,
+        scales: {
+          y: {
+            title: {
+              display: true,
+              text: 'Journeys (millions)'
+            },
+            beginAtZero: true
+          },
+          x: {
+            title: {
+              display: true,
+              text: 'Operator'
+            }
+          }
+        },
+        plugins: {
+          title: {
+            display: true,
+            text: 'Passenger Journeys on Irish Public Transport in 2024'
+          }
+        }
+      }
+    });
+  </script>
+</body>
+</html>
